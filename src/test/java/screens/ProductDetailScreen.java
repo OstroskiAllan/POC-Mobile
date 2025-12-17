@@ -1,7 +1,12 @@
 package screens;
 
+import io.appium.java_client.MobileBy;
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class ProductDetailScreen {
 
@@ -14,14 +19,19 @@ public class ProductDetailScreen {
     private By botaoAddToCart =
             By.id("com.saucelabs.mydemoapp.android:id/cartBt");
 
-    private By botaoVoltar =
-            By.xpath("//android.widget.ImageButton");
-
     public void adicionarAoCarrinho() {
         driver.findElement(botaoAddToCart).click();
     }
 
-    public void voltarParaProdutos() {
-        driver.findElement(botaoVoltar).click();
+    private By primeiroProduto =
+            MobileBy.AndroidUIAutomator(
+                    "new UiSelector()" +
+                            ".resourceId(\"com.saucelabs.mydemoapp.android:id/productIV\")" +
+                            ".instance(0)"
+            );
+
+    public void abrirPrimeiroProduto() {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        wait.until(ExpectedConditions.elementToBeClickable(primeiroProduto)).click();
     }
 }

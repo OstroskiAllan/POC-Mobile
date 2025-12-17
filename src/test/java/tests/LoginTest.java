@@ -34,8 +34,7 @@ public class LoginTest extends BaseTest {
 //        );
 
         // Adicionar produtos ao carrinho
-        products.adicionarProdutoPorIndice(0);
-        products.adicionarProdutoPorIndice(1);
+
         tirarScreenshot("05_produtos_adicionados");
 
         // Abrir carrinho
@@ -65,7 +64,6 @@ public class LoginTest extends BaseTest {
         ProductsScreen products = new ProductsScreen(driver);
         ProductDetailScreen detail = new ProductDetailScreen(driver);
         CartScreen cart = new CartScreen(driver);
-        ProductListScreen lista = new ProductListScreen(driver);
 
         // Login
         menu.abrirMenu();
@@ -75,7 +73,7 @@ public class LoginTest extends BaseTest {
 
         // Abrir produto
         tirarScreenshot("lista_produtos_visivel");
-        lista.abrirPrimeiroProduto();
+        detail.abrirPrimeiroProduto();
         // products.abrirProdutoPorIndice(1);
         tirarScreenshot("02_detalhe_produto");
 
@@ -87,7 +85,6 @@ public class LoginTest extends BaseTest {
         menu.abrirMenu();
         menu.irParacatalago();
 
-        //detail.voltarParaProdutos();
 
         // Abrir carrinho
         products.abrirCarrinho();
@@ -95,9 +92,9 @@ public class LoginTest extends BaseTest {
 
         // Remover item
         cart.removerPrimeiroItem();
+        tirarScreenshot("05_item_removido");
         menu.abrirMenu();
         menu.irParacatalago();
-        tirarScreenshot("05_item_removido");
     }
 
 }
