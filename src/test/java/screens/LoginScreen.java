@@ -12,10 +12,26 @@ public class LoginScreen {
         this.driver = driver;
     }
 
-    private By campoUsername = AppiumBy.accessibilityId("Username input field");
+    // Locators (My Demo App)
+    private By campoUsuario = By.id("com.saucelabs.mydemoapp.android:id/nameET");
+    private By campoSenha = By.id("com.saucelabs.mydemoapp.android:id/passwordET");
+    private By botaoLogin = By.id("com.saucelabs.mydemoapp.android:id/loginBtn");
 
+    public void preencherUsuario(String usuario) {
+        driver.findElement(campoUsuario).sendKeys(usuario);
+    }
 
-    public boolean telaLoginVisivel() {
-        return driver.findElement(campoUsername).isDisplayed();
+    public void preencherSenha(String senha) {
+        driver.findElement(campoSenha).sendKeys(senha);
+    }
+
+    public void clicarLogin() {
+        driver.findElement(botaoLogin).click();
+    }
+
+    public void realizarLogin(String usuario, String senha) {
+        preencherUsuario(usuario);
+        preencherSenha(senha);
+        clicarLogin();
     }
 }

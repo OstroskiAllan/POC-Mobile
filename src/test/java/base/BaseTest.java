@@ -44,7 +44,8 @@ public class BaseTest {
             File src = ((TakesScreenshot) driver)
                     .getScreenshotAs(OutputType.FILE);
 
-            File dest = new File("screenshots/" + nome + ".png");
+            String timestamp = String.valueOf(System.currentTimeMillis());
+            File dest = new File("screenshots/" + nome  + "_" + timestamp +".png");
             dest.getParentFile().mkdirs();
 
             Files.copy(src.toPath(), dest.toPath());
