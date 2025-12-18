@@ -64,37 +64,91 @@ public class LoginTest extends BaseTest {
         ProductsScreen products = new ProductsScreen(driver);
         ProductDetailScreen detail = new ProductDetailScreen(driver);
         CartScreen cart = new CartScreen(driver);
+        CheckoutScreen checkout = new CheckoutScreen(driver);
+        PaymentScreen payment = new PaymentScreen(driver);
+        CheckoutCompleteScreen complete = new CheckoutCompleteScreen(driver);
+        CheckoutReviewScreen review = new CheckoutReviewScreen(driver);
 
         // Login
         menu.abrirMenu();
         menu.irParaLogin();
+        login.aguardarTelaLogin();
         login.realizarLogin("bob@example.com", "10203040");
         tirarScreenshot("01_login_ok");
 
         // Abrir produto
-        tirarScreenshot("lista_produtos_visivel");
-        detail.abrirPrimeiroProduto();
-        // products.abrirProdutoPorIndice(1);
-        tirarScreenshot("02_detalhe_produto");
+        // ===== Produto 1 =====
+        products.abrirProdutoPorIndice(0);
+        tirarScreenshot("02_lista_produtos_visivel");
 
-        // Add to cart
         detail.adicionarAoCarrinho();
-        tirarScreenshot("03_add_carrinho");
-
-        // Voltar
+        tirarScreenshot("03_add_produto_1");
         menu.abrirMenu();
         menu.irParacatalago();
 
+        // ===== Produto 2 =====
+        products.abrirProdutoPorIndice(2);
+        detail.adicionarAoCarrinho();
+        tirarScreenshot("04_add_produto_2");
+        menu.abrirMenu();
+        menu.irParacatalago();
+
+        // ===== Produto 3 =====
+        products.abrirProdutoPorIndice(3);
+        detail.adicionarAoCarrinho();
+        tirarScreenshot("05_add_produto_3");
+        menu.abrirMenu();
+        menu.irParacatalago();
+
+        //tirarScreenshot("02_detalhe_produto");
 
         // Abrir carrinho
         products.abrirCarrinho();
-        tirarScreenshot("04_carrinho_aberto");
+        tirarScreenshot("06_carrinho_aberto");
 
         // Remover item
         cart.removerPrimeiroItem();
-        tirarScreenshot("05_item_removido");
-        menu.abrirMenu();
-        menu.irParacatalago();
+
+        //F
+        cart.irParaCheckout();
+        tirarScreenshot("07_item_removido");
+
+        checkout.preencherEndereco(
+                    "João Silva",
+                "Rua das Flores, 123",
+                "Apto 45",
+                    "São Paulo",
+                    "SP",
+                    "01001000",
+                    "Brasil"
+        );
+        tirarScreenshot("08_dados_checkout");
+        checkout.continuarCompra();
+        tirarScreenshot("09_dados_pagamento");
+
+        payment.preencherDadosPagamento(
+                "João Silva",
+                "4111111111111111",
+                "12/30",
+                "123"
+        );
+        tirarScreenshot("10_revise_dados");
+
+        //após pagamento segundo checkout de compra para ver se ta tudo certo
+        // entao deve dar um place order paymentBtn
+        payment.finalizarCompra();
+
+
+        tirarScreenshot("11_checkout_complete");
+
+        //apos isso validar se recebeu mensagem de "ok"
+        //ultimo botao é o continue shopping shoopingBt
+        review.confirmarCompra();
+        complete.aguardarTelaFinal();
+        tirarScreenshot("12_tes1231231te_tela_final");
+
+        complete.continuarComprando();
+        tirarScreenshot("12_teste_tela_final");
     }
 
 }

@@ -30,5 +30,16 @@ public class ProductsScreen {
         driver.findElement(botaoCarrinho).click();
     }
 
+    public void abrirProdutoPorIndice(int indice) {
+        By produto =
+                MobileBy.AndroidUIAutomator(
+                        "new UiSelector()" +
+                                ".resourceId(\"com.saucelabs.mydemoapp.android:id/productIV\")" +
+                                ".instance(" + indice + ")"
+                );
+
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait.until(ExpectedConditions.elementToBeClickable(produto)).click();
+    }
 
 }

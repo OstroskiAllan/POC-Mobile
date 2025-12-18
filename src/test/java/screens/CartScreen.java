@@ -11,16 +11,15 @@ public class CartScreen {
         this.driver = driver;
     }
 
-    // Itens no carrinho
-    private By itensCarrinho =
-            By.id("com.saucelabs.mydemoapp.android:id/titleTV");
-
     // Botão remover
     private By botaoRemover =
             By.id("com.saucelabs.mydemoapp.android:id/removeBt");
 
-    public int quantidadeDeItensNoCarrinho() {
-        return driver.findElements(itensCarrinho).size();
+    private By botaoCheckout =
+            By.id("com.saucelabs.mydemoapp.android:id/cartBt");
+
+    public void irParaCheckout() {
+        driver.findElement(botaoCheckout).click();
     }
 
     public void removerPrimeiroItem() {

@@ -20,7 +20,8 @@ public class ProductDetailScreen {
             By.id("com.saucelabs.mydemoapp.android:id/cartBt");
 
     public void adicionarAoCarrinho() {
-        driver.findElement(botaoAddToCart).click();
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait.until(ExpectedConditions.elementToBeClickable(botaoAddToCart)).click();
     }
 
     private By primeiroProduto =
